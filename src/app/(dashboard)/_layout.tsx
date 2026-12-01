@@ -1,6 +1,5 @@
 import { useAuthStore } from '@/modules/auth/store/authStore';
 import { Stack } from 'expo-router';
-import { StackScreen } from 'expo-router/build/layouts/stack-utils';
 import { Platform } from 'react-native';
 
 const dashboardLaoyout = () => {
@@ -11,14 +10,14 @@ const dashboardLaoyout = () => {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={isLoggedIn}>
-        <StackScreen name='dashboard' />
-        <StackScreen name='about' />
-        <StackScreen name='faqs' />
-        <StackScreen name='myPhotos' />
-        <StackScreen name='myProfile' />
-        <StackScreen name='myArticles' />
-        <StackScreen name='mySchedules' />
-        <StackScreen
+        <Stack.Screen name='dashboard' />
+        <Stack.Screen name='about' />
+        <Stack.Screen name='faqs' />
+        <Stack.Screen name='myPhotos' />
+        <Stack.Screen name='myProfile' />
+        <Stack.Screen name='myArticles' />
+        <Stack.Screen name='mySchedules' />
+        <Stack.Screen
           name="avatarChange"
           options={{
             presentation: 'formSheet',

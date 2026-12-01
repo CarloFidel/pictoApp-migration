@@ -50,7 +50,9 @@
         {
           "photosPermission": "Necesitamos acceso a tus fotos.",
           "savePhotosPermission": "Necesitamos permiso para guardar la foto en tu galería.",
-          "granularPermissions": ["photo"]
+          "granularPermissions": [
+            "photo"
+          ]
         }
       ],
       [
@@ -61,7 +63,7 @@
           "imageWidth": 76
         }
       ],
-      [
+/*       [
         "expo-build-properties",
         {
           "ios": {
@@ -69,13 +71,18 @@
           }
         }
       ],
-      [
+ */      [
         "@react-native-google-signin/google-signin",
         {
           "iosUrlScheme": "com.googleusercontent.apps.236235453668-o9u0q0ve7oobv34pvaprefpq8pouc155"
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-localization",
+      "expo-font",
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

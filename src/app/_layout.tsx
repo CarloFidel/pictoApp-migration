@@ -1,13 +1,13 @@
+import { languageGlobal } from '@/shared/global/lang.global';
 import { useFonts } from 'expo-font';
+import * as Localization from 'expo-localization';
 import { Slot } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 
-import { BlurComponent, CustomPopUp } from '@/components/common';
+import { INCLUDES_LANG } from '@/config/lang/includeLang';
 import GlobalProvider from '@/config/providers/GlobalProvider';
-import { useCustomLoginExpire } from '@/modules/auth/hooks/useCustomLoginExpire';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import { BlurTargetView } from 'expo-blur';
 import { View } from 'react-native';
 import '../global.css';
 
@@ -21,25 +21,27 @@ export default function RootLayout() {
     'HankenGrotesk-Bold': require('@/assets/fonts/HankenGrotesk-Bold.ttf'),
   });
 
-  const [showPopUp, setShowPopUp] = useState<boolean>(true)
-  const [timeCounter, setTimeCounter] = useState<number>(30)
+  const { setLang } = languageGlobal()
+  let principalLang: string
 
-  const delay = useCustomLoginExpire()
-  const sessionEnding = delay > 0 && delay <= 30_000
-
-  const blurTargetRef = useRef<View>(null);
+  const locales = Localization.useLocales()
 
   useEffect(() => {
-    if (sessionEnding) {
-      const timeout = setTimeout(() => {
-        setTimeCounter(timeCounter - 1)
-      }, 1000)
+    console.log('locales', locales)
 
-      return () => {
-        clearTimeout(timeout)
-      }
+    if (locales.length <= 0 || !locales) {
+      principalLang = "en"
     }
-  }, [timeCounter, sessionEnding])
+    principalLang = locales[0].languageCode!
+
+    const langFinded = INCLUDES_LANG.find((lang) => lang === principalLang)
+    if (langFinded) {
+      setLang(langFinded)
+    } else {
+      setLang("en")
+    }
+  }, [locales])
+
 
   useEffect(() => {
     GoogleSignin.configure({
@@ -48,7 +50,7 @@ export default function RootLayout() {
       iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID || '',
     })
 
-  })
+  }, [])
 
 
   useEffect(() => {
@@ -62,22 +64,10 @@ export default function RootLayout() {
   }
 
 
-
   return (
     <GlobalProvider>
       <View style={{ flex: 1 }}>
-        <BlurTargetView ref={blurTargetRef} style={{ flex: 1 }}>
-          <Slot />
-        </BlurTargetView>
-        {sessionEnding && showPopUp && (
-          <BlurComponent blurTarget={blurTargetRef}>
-            <CustomPopUp
-              warning
-              text={`Tu sesión caducará en ${timeCounter} segundos`}
-              onPress={() => { setShowPopUp(false) }}
-            />
-          </BlurComponent>
-        )}
+        <Slot />
       </View>
     </GlobalProvider>
   )
