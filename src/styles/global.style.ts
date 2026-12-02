@@ -5,8 +5,8 @@ export type ShadowTokens = Tokens['shadow'];
 export const globalStyle = {
   color: {
     background: {
-      light: '#f5f5f5',
-      default: '#f5f5f5',
+      light: '#ffffff',
+      default: '#fafafa',
     },
     primary: {
       default: '#1475de',

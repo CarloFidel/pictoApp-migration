@@ -27,7 +27,6 @@ export default function RootLayout() {
   const locales = Localization.useLocales()
 
   useEffect(() => {
-    console.log('locales', locales)
 
     if (locales.length <= 0 || !locales) {
       principalLang = "en"

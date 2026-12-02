@@ -4,6 +4,7 @@ export interface UserState {
     email: string;
     roles?: string[];
     token?: string;
+    refreshToken?: string;
     avatar?: string;
     isSessionExpired?: boolean;
 
@@ -15,8 +16,10 @@ export interface UserState {
         email: string,
         roles: string[],
         token: string,
+        refreshToken: string,
         avatar?: string,
     ) => void;
+    
     logOut: () => void;
     
     sessionExpired: () => void;

@@ -6,4 +6,5 @@ export interface UserDto {
     roles: string[]
     avatar: string
     token: string
+    refreshToken: string
 }

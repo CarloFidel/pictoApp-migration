@@ -17,7 +17,7 @@ export const LoginScreen = () => {
 
   return (
     <View style={{ flex: 1 }}>
-      <BlurTargetView ref={blurTargetRef} style={{ flex: 1 }}>
+      <BlurTargetView style={{ flex: 1 }}>
         <SafeAreaView className="flex-1" style={{ backgroundColor: 'white' }} edges={['top']}>
           <StatusBar barStyle="dark-content" />
           <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="">

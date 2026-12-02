@@ -33,13 +33,12 @@ export const PersonalInfo = () => {
     const { avatar } = useAuthStore()
 
     const { url } = useLocalSearchParams()
-    console.log(url)
     const avatarUrl = Array.isArray(url) ? url[1] : url
 
 
     return (
         <View style={{ flex: 1 }}>
-            <BlurTargetView ref={blurTargetRef} style={{ flex: 1 }}>
+            <BlurTargetView  style={{ flex: 1 }}>
                 <SafeAreaView className="flex-1" style={{ backgroundColor: 'white' }}>
                     <StatusBar barStyle="dark-content" />
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="">
@@ -49,7 +48,7 @@ export const PersonalInfo = () => {
                             keyboardShouldPersistTaps="handled"
                             showsVerticalScrollIndicator={false}>
                             <BackButton onPress={() => router.back()} top={10} left={10} />
-                            <PersonalInfoForm avatarUrl={avatarUrl ?? avatar} setShowPopUpEditProfile={setShowPopUpEditProfile} setShowPasswordChangePopup={handlePasswordChangePopup} onEditProfile={mutate} />
+                            <PersonalInfoForm avatarUrl={avatarUrl ?? avatar ?? ''} setShowPopUpEditProfile={setShowPopUpEditProfile} setShowPasswordChangePopup={handlePasswordChangePopup} onEditProfile={mutate} />
                             <Animated.View entering={FadeInDown.duration(800)} exiting={FadeOut.duration(300)} className='gap-5'>
                                 <Pressable onPress={() => { handleDeleteAccountPopup() }}>
                                     <Text className="text-lg font-hanken-light text-center w-full px-6 text-alert mb-10">Eliminar cuenta</Text>

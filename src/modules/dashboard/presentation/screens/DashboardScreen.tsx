@@ -11,9 +11,8 @@ import { CustomAvatar, DashboardItem } from '../components'
 
 export const DashboardScreen = () => {
 
-    const { email, name, logOut, avatar, roles } = useAuthStore.getState()
+    const { email, name, logOut, avatar, roles } = useAuthStore()
 
-    console.log(avatar, name, email)
 
     const { url } = useLocalSearchParams()
     const avatarUrl = Array.isArray(url) ? url[0] : url

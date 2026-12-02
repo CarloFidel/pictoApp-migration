@@ -15,9 +15,10 @@ export const useAuthStore = create(
             email: '',
             roles: [],
             token: '',
+            refreshToken: '',
             avatar: '',
 
-            logIn: (name, lastName, email, roles, token, avatar) => set(() => {
+            logIn: (name, lastName, email, roles, token, refreshToken, avatar) => set(() => {
                 return {
                     isLoggedIn: true,
                     isSessionExpired: false,
@@ -27,9 +28,11 @@ export const useAuthStore = create(
                     email,
                     roles,
                     token,
+                    refreshToken,
                     avatar,
                 }
             }),
+            setAvatar: (avatar) => set({ avatar }),
             logOut: () => set(() => {
                 return {
                     isLoggedIn: false,
@@ -40,6 +43,7 @@ export const useAuthStore = create(
                     email: '',
                     roles: [],
                     token: '',
+                    refreshToken: '',
                     avatar: '',
 
                 }
@@ -55,6 +59,7 @@ export const useAuthStore = create(
                     email: '',
                     roles: [],
                     token: '',
+                    refreshToken: '',
                     avatar: '',
 
                 }

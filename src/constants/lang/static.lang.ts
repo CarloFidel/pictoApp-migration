@@ -4,7 +4,7 @@ export const LANGUAGES_STATIC: IncludesLang = {
     en: {
         oboarding: {
             welcome: "Pictograms make everyday life easier for everyone",
-            start: "Start",
+            start: "Lets start",
             whatAreYou: "Your role?",
             therapist: "Therapist",
             patient: "Patient",
