@@ -1,7 +1,8 @@
 import { IMAGES_ROUTES } from '@/constants/routes/images.statics.routes';
 import { globalStyle } from '@/styles/global.style';
+import { GlassView, isGlassEffectAPIAvailable } from 'expo-glass-effect';
 import { SymbolView, type AndroidSymbol, type SFSymbol } from 'expo-symbols';
-import { Image, Pressable, PressableProps, Text, useWindowDimensions } from 'react-native';
+import { Image, Platform, Pressable, PressableProps, StyleSheet, Text, useWindowDimensions } from 'react-native';
 
 interface PrimaryButttonProps extends PressableProps {
   text: string;
@@ -42,6 +43,33 @@ export const PrimaryButtton = ({ text, variant, backgroundColor, size, icon, dis
     borderWidth: variant === 'outline' ? 1 : 0,
     borderColor: variant === 'outline' ? '#3333' : 'transparent',
   }
+
+
+  if (Platform.OS === 'ios' && isGlassEffectAPIAvailable()) {
+    return (
+      <GlassView
+        isInteractive
+
+      >
+        <Text className={`${textColor} text-center font-hanken text-lg`}>{text}</Text>
+        {icon ? (
+          <SymbolView
+            name={icon}
+            tintColor={iconColor}
+            size={23}
+          />
+        ) : null}
+        {
+          iconGoogle ? (
+            <Image source={IMAGES_ROUTES.LOGO_GOOGLE} className='w-6 h-6' />
+          ) : null
+        }
+
+      </GlassView>
+    )
+  }
+
+
   return (
     <Pressable
       className={`${backgroundColor ? backgroundColor : buttonBackground} rounded-3xl  items-center justify-center gap-2 ${globalStyle.buttonPress} ${iconRight ? 'flex-row-reverse' : 'flex-row'}`}
@@ -53,7 +81,7 @@ export const PrimaryButtton = ({ text, variant, backgroundColor, size, icon, dis
         borderWidth: border.borderWidth,
         marginTop: distanceTop ? distanceTop : 0,
       },
-      variant !== 'disabled' && globalStyle.shadow.small,
+        //variant !== 'disabled' && globalStyle.shadow.small,
       ]}
       {...props}
     >
@@ -74,3 +102,8 @@ export const PrimaryButtton = ({ text, variant, backgroundColor, size, icon, dis
   )
 }
 
+const styles = StyleSheet.create({
+  GlassPrimaryButton:{
+    
+  }
+})
