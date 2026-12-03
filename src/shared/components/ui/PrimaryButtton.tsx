@@ -2,7 +2,7 @@ import { IMAGES_ROUTES } from '@/constants/routes/images.statics.routes';
 import { globalStyle } from '@/styles/global.style';
 import { GlassView, isGlassEffectAPIAvailable } from 'expo-glass-effect';
 import { SymbolView, type AndroidSymbol, type SFSymbol } from 'expo-symbols';
-import { Image, Platform, Pressable, PressableProps, StyleSheet, Text, useWindowDimensions } from 'react-native';
+import { Image, Platform, Pressable, PressableProps, Text, useWindowDimensions } from 'react-native';
 
 interface PrimaryButttonProps extends PressableProps {
   text: string;
@@ -49,21 +49,49 @@ export const PrimaryButtton = ({ text, variant, backgroundColor, size, icon, dis
     return (
       <GlassView
         isInteractive
+        onClick={props.onPress}
+        style={[
+          globalStyle.glassPrimaryButton, {
+            backgroundColor: backgroundColor ? backgroundColor : buttonBackground,
+            width: buttonWidth,
+            marginTop: distanceTop ? distanceTop : 0
+          }]}
+        tintColor={
+          variant === 'outline' ? globalStyle.color.background.default :
+            variant === 'alert' ? globalStyle.color.alert :
+              variant === 'disabled' ? globalStyle.color.gray['04'] :
+                variant === 'filled' ? globalStyle.color.primary[600] : '#1475de'
+        }
+
 
       >
-        <Text className={`${textColor} text-center font-hanken text-lg`}>{text}</Text>
-        {icon ? (
-          <SymbolView
-            name={icon}
-            tintColor={iconColor}
-            size={23}
-          />
-        ) : null}
-        {
-          iconGoogle ? (
-            <Image source={IMAGES_ROUTES.LOGO_GOOGLE} className='w-6 h-6' />
-          ) : null
-        }
+        <Pressable
+          className={`items-center justify-center gap-2 ${iconRight ? 'flex-row-reverse' : 'flex-row'}`}
+          style={{
+            width: buttonWidth,
+            height: buttonPadding * 3.5,
+            //backgroundColor: 'red',
+          }}
+          disabled={variant === 'disabled'}
+          {...props}
+          onPress={props.onPress}
+        >
+          <Text className={`${textColor} text-center font-hanken text-lg`}>{text}</Text>
+          {icon ? (
+            <SymbolView
+              name={icon}
+              tintColor={iconColor}
+              size={23}
+            />
+          ) : null}
+          {
+            iconGoogle ? (
+              <Image source={IMAGES_ROUTES.LOGO_GOOGLE} className='w-6 h-6' />
+            ) : null
+          }
+
+
+        </Pressable>
 
       </GlassView>
     )
@@ -102,8 +130,3 @@ export const PrimaryButtton = ({ text, variant, backgroundColor, size, icon, dis
   )
 }
 
-const styles = StyleSheet.create({
-  GlassPrimaryButton:{
-    
-  }
-})

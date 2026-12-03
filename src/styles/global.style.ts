@@ -38,6 +38,13 @@ export const globalStyle = {
       bold: 'HankenGrotesk-Bold',
     },
   },
+  glassPrimaryButton: {
+    justifyContent: 'center',
+    flexDirection: 'row',
+    borderRadius: 20,
+    gap: 8
+
+  },
   shadow: {
     small: {
       boxShadow: '0px 2px 6px rgba(2, 20, 51, 0.25)',

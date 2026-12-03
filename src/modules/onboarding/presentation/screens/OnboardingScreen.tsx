@@ -104,7 +104,7 @@ const OnBoardingScreen = () => {
                   <View className="absolute bottom-8 mt-8 justify-end p-8">
                     <PrimaryButtton
                       text="Empezar"
-                      variant="outline"
+                      variant="filled"
                       size="lg"
                       icon={{ ios: 'arrow.forward.circle', android: 'arrow_circle_right' }}
                       onPress={handleStart}

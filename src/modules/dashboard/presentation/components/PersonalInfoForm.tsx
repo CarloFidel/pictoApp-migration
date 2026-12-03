@@ -26,7 +26,6 @@ interface Props {
 
 
 export const PersonalInfoForm = ({
-    setShowPasswordChangePopup,
     onEditProfile,
     avatarUrl
 }: Props) => {
