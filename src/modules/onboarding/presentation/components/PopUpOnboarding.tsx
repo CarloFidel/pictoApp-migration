@@ -59,7 +59,7 @@ export const PopUpOnboarding = ({
 
   const animatedStyle = useHeigthTransition(customHeight!)
   return (
-    <Animated.View entering={FadeInDown} className='w-full p-8 bg-linear-to-br from-white to-gray-300 rounded-2xl gap-8 shadow-lg'
+    <Animated.View entering={FadeInDown} className='w-full p-8 bg-linear-to-br from-white to-gray-400 rounded-2xl gap-8 shadow-lg'
       style={{ height: customHeight, ...animatedStyle }}
 
     >
@@ -158,7 +158,7 @@ export const PopUpOnboarding = ({
           <View className='gap-4 justify-center items-center'>
             <PrimaryButtton
               text="SignIn con Google"
-              variant='filled'
+              variant='filled-dark'
               size="lg"
               onPress={handleSignInWithGoogle}
               backgroundColor='bg-black'

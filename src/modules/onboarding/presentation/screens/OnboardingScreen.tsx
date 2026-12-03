@@ -101,7 +101,7 @@ const OnBoardingScreen = () => {
                       {ONBOARDING_LANG.welcome}
                     </Text>
                   </Animated.View>
-                  <View className="absolute bottom-8 mt-8 justify-end p-8">
+                  <Animated.View entering={FadeInDown} className="absolute bottom-8 mt-8 justify-end p-8">
                     <PrimaryButtton
                       text="Empezar"
                       variant="filled"
@@ -110,7 +110,7 @@ const OnBoardingScreen = () => {
                       onPress={handleStart}
 
                     />
-                  </View>
+                  </Animated.View>
 
                 </>
               ) : (
@@ -139,7 +139,7 @@ const OnBoardingScreen = () => {
 
           </View>
           {
-            step === 6 && (
+            step === 6 || step === 1 && (
               <Animated.View
                 entering={FadeInDown.duration(600)} exiting={FadeOutDown.duration(600)}
                 className="absolute bottom-0 left-0 right-0 p-4 w-full flex justify-center items-center"

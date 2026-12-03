@@ -6,7 +6,7 @@ import { Image, Platform, Pressable, PressableProps, Text, useWindowDimensions }
 
 interface PrimaryButttonProps extends PressableProps {
   text: string;
-  variant: 'outline' | 'filled' | 'alert' | 'disabled';
+  variant: 'outline' | 'filled' | 'alert' | 'disabled' | 'filled-dark';
   size: 'sm' | 'md' | 'lg';
   icon?: {
     ios: SFSymbol;
@@ -57,10 +57,11 @@ export const PrimaryButtton = ({ text, variant, backgroundColor, size, icon, dis
             marginTop: distanceTop ? distanceTop : 0
           }]}
         tintColor={
-          variant === 'outline' ? globalStyle.color.background.default :
+          variant === 'outline' ? 'transparent' :
             variant === 'alert' ? globalStyle.color.alert :
               variant === 'disabled' ? globalStyle.color.gray['04'] :
-                variant === 'filled' ? globalStyle.color.primary[600] : '#1475de'
+                variant === 'filled' ? globalStyle.color.primary[500] :
+                  variant === 'filled-dark' ? 'black' : 'transparent'
         }
 
 
