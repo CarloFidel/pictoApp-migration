@@ -15,7 +15,7 @@ export const CustomLoading = () => {
         entering={FadeInDown.springify().duration(400)}
         exiting={FadeOutDown.springify().duration(100)}
         glassEffectStyle={'clear'}
-        tintColor="rgba(245, 245, 245, 0.3)"
+        tintColor="rgba(245, 245, 245, 0.4)"
         style={styles.loadingView}
 
       >

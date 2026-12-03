@@ -32,6 +32,7 @@ export const ConfirmModal = ({ titleOne, variantOne, titleTwo, variantTwo, text,
                     Platform.OS === 'ios' && isGlassEffectAPIAvailable() ? (
                         <GlassView
                             glassEffectStyle={'clear'}
+                            tintColor="rgba(245, 245, 245, 0.3)"
 
                             style={styles.internalContainer}
                         >
@@ -98,7 +99,6 @@ const styles = StyleSheet.create({
         width: '100%',
         borderRadius: 52,
         padding: 16,
-        backgroundColor: 'rgba(255, 255, 255, 0.2)',
         paddingTop: 24,
         justifyContent: 'space-between',
         alignItems: 'center',
