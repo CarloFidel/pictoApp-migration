@@ -25,11 +25,11 @@ interface Props {
 }
 
 
-export const PersonalInfoForm = ({ 
-    setShowPasswordChangePopup, 
-    onEditProfile, 
+export const PersonalInfoForm = ({
+    setShowPasswordChangePopup,
+    onEditProfile,
     avatarUrl
- }: Props) => {
+}: Props) => {
     const { email, name, lastName, roles } = useAuthStore.getState()
 
     const { height } = useWindowDimensions()
@@ -212,16 +212,18 @@ export const PersonalInfoForm = ({
                                 icon={{ ios: 'arrow.forward.circle', android: 'arrow_circle_right' }}
                                 variant={'filled'}
                                 text='Confirmar'
-                                onPress={onSubmit}
+                                onPress={() => onSubmit()}
                             />
 
                         </Animated.View>
                     )
                 }
 
-                <Pressable onPress={() => { setShowPasswordChangePopup(true) }}>
-                    <Text className="text-lg font-hanken-light text-center w-full px-6 text-primary">Cambiar contraseña</Text>
-                </Pressable>
+                {
+                    /* <Pressable onPress={() => { setShowPasswordChangePopup(true) }}>
+                        <Text className="text-lg font-hanken-light text-center w-full px-6 text-primary">Cambiar contraseña</Text>
+                    </Pressable> */
+                }
 
             </View>
         </View>
