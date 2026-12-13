@@ -1,10 +1,8 @@
-import { Text, View } from 'react-native'
+import { MySchedulesScreen } from '@/modules/dashboard/presentation/screens/MySchedulesScreen.screen'
 
 const mySchedules = () => {
   return (
-    <View>
-      <Text>mySchedules</Text>
-    </View>
+    <MySchedulesScreen />
   )
 }
 

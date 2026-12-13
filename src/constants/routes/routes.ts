@@ -2,8 +2,8 @@
 export const DASHBOARD_ROUTES = {
     myProfile: '/myProfile',
     myPhotos: '/myPhotos',
-    mySchedules: '/myProfile',
-    myArticles: '/myProfile',
+    mySchedules: '/mySchedules',
+    myArticles: '/myArticles',
 
     faqs:'/faqs',
     about:'/about'
