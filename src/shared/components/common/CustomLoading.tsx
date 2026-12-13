@@ -6,9 +6,8 @@ import Animated, { FadeInDown, FadeOutDown, createAnimatedComponent } from "reac
 export const CustomLoading = () => {
   const { width } = useWindowDimensions();
 
-  const AnimatedGlassView = createAnimatedComponent(GlassView);
-
   if (Platform.OS === "ios" && isGlassEffectAPIAvailable()) {
+    const AnimatedGlassView = createAnimatedComponent(GlassView);
 
     return (
       <AnimatedGlassView

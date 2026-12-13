@@ -18,9 +18,9 @@ export const useTabBarAnimation = ({ itemSelected }: Props ) => {
 
   useEffect(() => {
     if (itemSelected === "schedule") {
-      leftValue.value = withSpring(width * 0.397, { duration: 400 });
-    } else if (itemSelected === "articles") {
-      leftValue.value = withSpring(width * 0.67, { duration: 400 });
+      leftValue.value = withSpring(width * 0.422, { duration: 400 });
+    } else if (itemSelected === "profile") {
+      leftValue.value = withSpring(width * 0.685, { duration: 400 });
     } else {
       leftValue.value = withSpring(width * 0.142, { duration: 400 });
     }

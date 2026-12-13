@@ -1,7 +1,6 @@
 import { useTabBarAnimation } from "@/shared/animation/tabBar/useTabBar";
 import { modeGlobal } from "@/shared/global/modes.global";
 import { globalStyle } from "@/styles/global.style";
-import { BlurView } from "expo-blur";
 import { TabList, Tabs, TabSlot, TabTrigger } from "expo-router/ui";
 import { SymbolView } from "expo-symbols";
 import { useState } from "react";
@@ -14,7 +13,7 @@ import Animated from "react-native-reanimated";
 export type ItemSelected = "profile" | "schedule" | "articles";
 
 export const AndroidTabBar = () => {
-    const [selectedItem, setSelectedItem] =useState<ItemSelected>("profile");
+    const [selectedItem, setSelectedItem] = useState<ItemSelected>("profile");
 
     const { width, height } = useWindowDimensions();
     const { mode } = modeGlobal();
@@ -51,31 +50,9 @@ export const AndroidTabBar = () => {
                     ]}
                 >
                     <TabTrigger
-                        name="profile"
-                        href="/dashboard"
-                        style={globalStyle.shadow.xlarge}
-                        onPress={() => handleItemSelected('profile')}
-                    >
-                        <View className="gap-2 p-2 px-4 items-center ">
-                            <SymbolView name={{ ios: "person", android: "person" }} size={20} tintColor="black" />
-                            <Text className="text-sm">Profile</Text>
-                        </View>
-                    </TabTrigger>
-                    <TabTrigger
-                        name="schedule"
-                        href="/(innerapp)/(schedule)"
-                        style={globalStyle.shadow.xlarge}
-                        onPress={() => handleItemSelected('schedule')}
-                    >
-                        <View className="gap-2 p-2 px-4 items-center ">
-                            <SymbolView name={{ ios: "calendar", android: "event" }} size={20} tintColor="black" />
-                            <Text className="text-sm">Schedule</Text>
-                        </View>
-                    </TabTrigger>
-                    <TabTrigger
                         name="articles"
                         href="/(innerapp)/(article)"
-                        style={globalStyle.shadow.xlarge}
+                        //style={globalStyle.shadow.xlarge}
                         onPress={() => handleItemSelected('articles')}
                     >
                         <View className="gap-2 p-2 px-4 items-center ">
@@ -83,8 +60,33 @@ export const AndroidTabBar = () => {
                             <Text className="text-sm">Articles</Text>
                         </View>
                     </TabTrigger>
+
+                    <TabTrigger
+                        name="schedule"
+                        href="/(innerapp)/(schedule)"
+                        //style={globalStyle.shadow.xlarge}
+                        onPress={() => handleItemSelected('schedule')}
+                    >
+                        <View className="gap-2 p-2 px-4 items-center ">
+                            <SymbolView name={{ ios: "calendar", android: "event" }} size={20} tintColor="black" />
+                            <Text className="text-sm">Schedule</Text>
+                        </View>
+                    </TabTrigger>
+
+                    <TabTrigger
+                        name="profile"
+                        href="/dashboard"
+                        //style={globalStyle.shadow.xlarge}
+                        onPress={() => handleItemSelected('profile')}
+                    >
+                        <View className="gap-2 p-2 px-4 items-center ">
+                            <SymbolView name={{ ios: "person", android: "person" }} size={20} tintColor="black" />
+                            <Text className="text-sm">Profile</Text>
+                        </View>
+                    </TabTrigger>
                 </TabList>
             </Tabs>
+
             <View
                 style={[
                     {
@@ -99,9 +101,10 @@ export const AndroidTabBar = () => {
                         backgroundColor: "rgba(255,255,255,0.6)",
                         opacity: mode === "playMode" || mode === "editMode" ? 0 : 1,
                     },
-                    globalStyle.shadow.xlarge,
+                    globalStyle.shadow.medium,
                 ]}
             ></View>
+
             <Animated.View
                 style={[
                     {
@@ -110,32 +113,13 @@ export const AndroidTabBar = () => {
                         width: width * 0.18,
                         height: height * 0.075,
                         opacity: mode === "playMode" || mode === "editMode" ? 0 : 0.2,
+                        zIndex: 20,
                     },
-                    globalStyle.shadow.xlarge,
+                    globalStyle.shadow.large,
                     movementStyle,
                 ]}
                 className="bg-primary-500 z-20 rounded-3xl"
             />
-            <View
-                style={{
-                    position: "absolute",
-                    bottom: height * 0.053,
-                    left: width * 0.105,
-                    width: width * 0.8,
-                    height: height * 0.09,
-                    borderRadius: 20,
-                    overflow: "hidden",
-                    opacity: mode === "playMode" || mode === "editMode" ? 0 : 1,
-                }}
-            >
-                <BlurView
-                    intensity={20}
-                    tint="light"
-                    style={{
-                        flex: 1,
-                    }}
-                />
-            </View>
         </>
     )
 }

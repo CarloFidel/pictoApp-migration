@@ -205,7 +205,7 @@ export const CustomForm = (props: Props) => {
                 icon={{ ios: 'arrow.forward.circle', android: 'arrow_circle_right' }}
                 variant='filled'
                 text='Confirmar'
-                onPress={onSubmit}
+                onPress={() => onSubmit()}
             />
             {
                 formType === 'register' ? (<Animated.View
