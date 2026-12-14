@@ -1,4 +1,4 @@
-import { DashboardScreen } from "@/modules/dashboard/presentation/screens/DashboardScreen"
+import { DashboardScreen } from "@/modules/dashboard/presentation/screens/DashboardScreen.screen"
 
 const dashboard = () => {
   return (

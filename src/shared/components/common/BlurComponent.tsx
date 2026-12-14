@@ -6,7 +6,7 @@ interface Props {
   onTap?: () => void;
   outDelay?: number;
   children?: React.ReactNode;
-  blurTarget?: React.RefObject<View | null>;
+  blurTarget?: React.RefObject<React.ComponentRef<typeof View> | null>;
 }
 export const BlurComponent = ({ onTap, children, blurTarget, outDelay }: Props) => {
   return (

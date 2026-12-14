@@ -17,7 +17,6 @@ export const mapMySchedules = (schedulesResponse: MyScheduleContract): Schedule[
                 url: item.visualItem.url,
                 type: item.visualItem.type,
                 word: item.visualItem.word,
-
             }
         }))
 

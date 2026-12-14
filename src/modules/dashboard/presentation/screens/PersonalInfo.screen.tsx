@@ -12,7 +12,7 @@ import { useEditProfile } from "../hooks/useEditProfile"
 import { useRemoveProfile } from "../hooks/useRemoveProfile"
 
 export const PersonalInfo = () => {
-    const { mutate, isError: isErrorEditProfile, isPending: isPendingEditProfile,showPopUp: showPopEditProfile, setShowPopUp: setShowPopUpEditProfile, errorMessage: errorMessageEditProfile } = useEditProfile()
+    const { mutate, isError: isErrorEditProfile, isPending: isPendingEditProfile, showPopUp: showPopEditProfile, setShowPopUp: setShowPopUpEditProfile, errorMessage: errorMessageEditProfile } = useEditProfile()
     const { mutate: mutateRemoveProfile, isError: isErrorRemoveProfile, isPending: isPendingRemoveProfile, errorMessage: errorMessageRemoveProfile } = useRemoveProfile()
     const [showRemoveAccountPopup, setShowRemoveAccountPopup] = useState(false)
     const [showPasswordChangePopup, setShowPasswordChangePopup] = useState(false)
@@ -38,7 +38,7 @@ export const PersonalInfo = () => {
 
     return (
         <View style={{ flex: 1 }}>
-            <BlurTargetView  style={{ flex: 1 }}>
+            <BlurTargetView style={{ flex: 1 }}>
                 <SafeAreaView className="flex-1" style={{ backgroundColor: 'white' }}>
                     <StatusBar barStyle="dark-content" />
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="">
@@ -87,7 +87,7 @@ export const PersonalInfo = () => {
                 <BlurComponent blurTarget={blurTargetRef}>
                     <CustomPopUp
                         text={errorMessageEditProfile}
-                        onPress={() => setShowPopUpEditProfile(false) }
+                        onPress={() => setShowPopUpEditProfile(false)}
                         buttonText="Ok"
                         warning
                     />
@@ -123,5 +123,6 @@ export const PersonalInfo = () => {
                     </BlurComponent>
                 )
             }
-        </View>)
+        </View>
+    )
 }

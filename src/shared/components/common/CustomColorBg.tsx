@@ -8,7 +8,7 @@ const MESH_LAYERS = [
   //{ id: 'meshPurpleTopLeft', cx: '0.16', cy: '0.12', color: '#d1efd0b2' },
   { id: 'meshBlueBottom', cx: '0.5', cy: '0.5', color: '#ccdaef46' },
   { id: 'meshVioletBottom', cx: '0.82', cy: '0.8', color: '#eddeee46' },
-  //{ id: 'meshVioletBottom', cx: '0.82', cy: '0.8', color: '#c3d9eddf' },
+  //{ id: 'meshVioletBottom2', cx: '0.82', cy: '0.8', color: '#c3d9eddf' },
 ] as const
 
 export function CustomColorBg() {
