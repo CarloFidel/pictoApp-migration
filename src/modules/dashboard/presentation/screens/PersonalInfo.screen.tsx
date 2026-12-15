@@ -3,6 +3,7 @@ import { BlurComponent, ConfirmModal, CustomLoading, CustomPopUp } from "@/share
 import { BackButton } from "@/shared/components/ui"
 import { BlurTargetView } from "expo-blur"
 import { router, useLocalSearchParams } from "expo-router"
+import type { ComponentRef } from "react"
 import { useRef, useState } from "react"
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, Text, View } from "react-native"
 import Animated, { FadeInDown, FadeOut } from "react-native-reanimated"
@@ -17,7 +18,7 @@ export const PersonalInfo = () => {
     const [showRemoveAccountPopup, setShowRemoveAccountPopup] = useState(false)
     const [showPasswordChangePopup, setShowPasswordChangePopup] = useState(false)
 
-    const blurTargetRef = useRef<View>(null)
+    const blurTargetRef = useRef<ComponentRef<typeof View>>(null)
 
     const handleDeleteAccountPopup = () => {
         setShowRemoveAccountPopup((prev) => !prev)
@@ -38,7 +39,7 @@ export const PersonalInfo = () => {
 
     return (
         <View style={{ flex: 1 }}>
-            <BlurTargetView style={{ flex: 1 }}>
+            <BlurTargetView ref={blurTargetRef} style={{ flex: 1 }}>
                 <SafeAreaView className="flex-1" style={{ backgroundColor: 'white' }}>
                     <StatusBar barStyle="dark-content" />
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="">
@@ -108,6 +109,7 @@ export const PersonalInfo = () => {
                 text='¿Seguro desea eliminar su cuenta?'
                 onPressOne={handleDeleteAccount}
                 onPressTwo={handleDeleteAccountPopup}
+                effect="clear"
             />
 
             {

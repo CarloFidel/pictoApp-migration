@@ -21,7 +21,7 @@ export const globalStyle = {
       800: '#052967',
       900: '#021433',
     },
-    alert: '#ff3c3c',
+    alert: '#ed5c5c',
     error: '#f26161',
     text: '#333333',
     gray: {

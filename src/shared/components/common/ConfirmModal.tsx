@@ -11,12 +11,13 @@ interface Props {
     variantTwo?: 'filled' | 'outline' | 'alert'
     text: string
     visible: boolean
+    effect: 'none' | 'regular' | 'clear'
 
     onPressOne: () => void
     onPressTwo: () => void
 }
 
-export const ConfirmModal = ({ titleOne, variantOne, titleTwo, variantTwo, text, onPressOne, onPressTwo, visible }: Props) => {
+export const ConfirmModal = ({ titleOne, variantOne, titleTwo, variantTwo, text, onPressOne, onPressTwo, visible, effect = 'clear' }: Props) => {
     const blurTargetRef = useRef<View>(null)
     return (
 
@@ -31,7 +32,7 @@ export const ConfirmModal = ({ titleOne, variantOne, titleTwo, variantTwo, text,
                 {
                     Platform.OS === 'ios' && isGlassEffectAPIAvailable() ? (
                         <GlassView
-                            glassEffectStyle={'clear'}
+                            glassEffectStyle={effect}
                             tintColor="rgba(245, 245, 245, 0.3)"
 
                             style={styles.internalContainer}
