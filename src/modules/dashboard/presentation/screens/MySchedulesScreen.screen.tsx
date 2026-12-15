@@ -1,37 +1,33 @@
 import { MY_SCHEDULES_MOCK_RESPONSE } from '@/constants/mock/mySchedules/mySchedules.mock'
-import { ConfirmModal, CustomColorBg } from '@/shared/components/common'
+import { ConfirmModal } from '@/shared/components/common'
 import { BackButton } from '@/shared/components/ui'
+import { CustomColorBgVariant } from '@/styles/components/CustomColorBgVariant'
 import { globalStyle } from '@/styles/global.style'
-import { BlurView } from 'expo-blur'
 import { GlassView } from 'expo-glass-effect'
 import { router } from 'expo-router'
-import { AndroidSymbol, SFSymbol, SymbolView } from 'expo-symbols'
+import { SymbolView } from 'expo-symbols'
+import type { ComponentProps } from 'react'
 import { useState } from 'react'
 import { FlatList, Pressable, StatusBar, Text, useWindowDimensions, View } from 'react-native'
-import Animated, { Easing, FadeIn, FadeInRight, FadeOut, FadeOutRight } from 'react-native-reanimated'
+import Animated, { FadeIn, FadeInUp, FadeOut } from 'react-native-reanimated'
 import { mapMySchedules } from '../../mappers/mySchedule.mapper'
+import { ActionButton } from '../components/ActionButton'
 import { MyScheduleItems } from '../components/MyScheduleItems'
 
-interface Props {
-    ButtonActions: {
-        action: string,
-        icon: {
-            ios: SFSymbol
-            android: AndroidSymbol
-
-        }
-    }
-}
 
 
-export const MySchedulesScreen = ({ ButtonActions }: Props) => {
+
+
+export const MySchedulesScreen = () => {
     const [activeScheduleId, setActiveScheduleId] = useState<string | null>(null)
     const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false)
+
+    const AnimatedGlassView = Animated.createAnimatedComponent(GlassView)
 
     const MY_SCHEDULES = mapMySchedules(MY_SCHEDULES_MOCK_RESPONSE)
     const { height } = useWindowDimensions()
 
-    const ACTIONS_CARD: typeof ButtonActions[] = [
+    const ACTIONS_CARD: ComponentProps<typeof ActionButton>['renderItems'] = [
         {
             action: 'play',
             icon: { ios: 'play.fill', android: 'play_circle_filled' }
@@ -46,12 +42,16 @@ export const MySchedulesScreen = ({ ButtonActions }: Props) => {
         },
     ]
 
+    const handleActionsPress = (action: string) => {
+        if (action === 'remove' ) setShowConfirmModal(true)
+    }
+
 
     return (
         <View className='flex-1 justify-center'>
 
             <StatusBar barStyle="dark-content" />
-            <CustomColorBg />
+            <CustomColorBgVariant />
             <BackButton onPress={() => router.back()} top={70} left={10} />
 
             {
@@ -69,8 +69,9 @@ export const MySchedulesScreen = ({ ButtonActions }: Props) => {
                 data={MY_SCHEDULES}
                 keyExtractor={(item) => item.id}
                 ItemSeparatorComponent={() => (<View className='h-10'></View>)}
-                renderItem={(schedule) => (
-                    <GlassView
+                onScroll={() => setActiveScheduleId(null)}
+                renderItem={({ item, index }) => (
+                    <AnimatedGlassView
                         className='flex-col px-4 shadow-2xl shadow-gray-800'
                         glassEffectStyle={'regular'}
                         isInteractive
@@ -80,64 +81,26 @@ export const MySchedulesScreen = ({ ButtonActions }: Props) => {
                             paddingVertical: 5,
                             borderColor: globalStyle.color.gray[55],
                         }}
+
+                        entering={FadeInUp.duration(200).delay(index * 100)}
                     >
                         {
-                            activeScheduleId === schedule.item.id ? (
-                                <Animated.View
-                                    className={'flex-row justify-end absolute right-4 top-3 z-50 gap-4 p-1 rounded-full border border-gray-200'}
-                                    entering={FadeInRight.duration(200)}
-                                    exiting={FadeOutRight.duration(200)}
-                                >
-                                    <BlurView
-                                        intensity={25}
-                                        tint="extraLight"
-                                        style={{
-                                            position: "absolute",
-                                            top: 0,
-                                            left: 0,
-                                            right: 0,
-                                            bottom: 0,
-                                            borderRadius: 30,
-                                        }}
-                                    />
-
-                                    {
-                                        ACTIONS_CARD.map((item, index) => (
-
-                                            <Animated.View
-                                                key={item.action}
-                                                style={{ zIndex: 20, elevation: 101 }}
-                                                entering={FadeInRight.duration(400).easing(Easing.in(Easing.elastic())).delay(index * 100)}
-                                                exiting={FadeOutRight.duration(400).easing(Easing.in(Easing.elastic())).delay(index * 100)}
-                                                className={'p-2'}
-                                            >
-                                                <Pressable onPress={index === 2 ? () => setShowConfirmModal(true) : () => { }}>
-
-                                                    <SymbolView name={{ ios: item.icon.ios, android: item.icon.android }} tintColor={index === 2 ? globalStyle.color.alert : globalStyle.color.text} weight={'ultraLight'} size={18} className='p-4' />
-                                                </Pressable>
-
-                                            </Animated.View>
-                                        ))
-                                    }
-
-
-                                </Animated.View>
+                            activeScheduleId === item.id ? (
+                                <ActionButton renderItems={ACTIONS_CARD} onPress={(action) => handleActionsPress(action)} />
 
                             ) : (
                                 <Pressable className={'flex-row justify-end absolute right-4 top-0 z-50 gap-4 p-2 rounded-full'}
-                                    onPress={() => setActiveScheduleId(schedule.item.id)}
+                                    onPress={() => setActiveScheduleId(item.id)}
                                 >
-
-
                                     <SymbolView name={{ ios: 'point.3.connected.trianglepath.dotted', android: 'aspect_ratio' }} tintColor={globalStyle.color.text} weight={'light'} size={20} className='p-4' />
                                 </Pressable>
 
                             )
                         }
 
-                        <Text className='px-4 py-2'>{schedule.item.title}</Text>
-                        <MyScheduleItems schedulesItem={schedule.item.scheduleItems} />
-                    </GlassView>
+                        <Text className='px-4 py-2'>{item.title}</Text>
+                        <MyScheduleItems schedulesItem={item.scheduleItems} />
+                    </AnimatedGlassView>
                 )}
                 style={{ paddingBottom: 12, backgroundColor: 'tranparent' }}
                 contentContainerClassName='justify-start item-center px-2'
