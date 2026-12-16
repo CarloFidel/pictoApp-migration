@@ -1,5 +1,5 @@
 import { MY_SCHEDULES_MOCK_RESPONSE } from '@/constants/mock/mySchedules/mySchedules.mock'
-import { ConfirmModal } from '@/shared/components/common'
+import { BlurComponent, ConfirmModal } from '@/shared/components/common'
 import { BackButton } from '@/shared/components/ui'
 import { CustomColorBgVariant } from '@/styles/components/CustomColorBgVariant'
 import { globalStyle } from '@/styles/global.style'
@@ -27,7 +27,7 @@ export const MySchedulesScreen = () => {
     const MY_SCHEDULES = mapMySchedules(MY_SCHEDULES_MOCK_RESPONSE)
     const { height } = useWindowDimensions()
 
-    const ACTIONS_CARD: ComponentProps<typeof ActionButton>['renderItems'] = [
+    const ACTIONS_SCHEDULE_CARD: ComponentProps<typeof ActionButton>['renderItems'] = [
         {
             action: 'play',
             icon: { ios: 'play.fill', android: 'play_circle_filled' }
@@ -43,7 +43,7 @@ export const MySchedulesScreen = () => {
     ]
 
     const handleActionsPress = (action: string) => {
-        if (action === 'remove' ) setShowConfirmModal(true)
+        if (action === 'remove') setShowConfirmModal(true)
     }
 
 
@@ -86,7 +86,7 @@ export const MySchedulesScreen = () => {
                     >
                         {
                             activeScheduleId === item.id ? (
-                                <ActionButton renderItems={ACTIONS_CARD} onPress={(action) => handleActionsPress(action)} />
+                                <ActionButton renderItems={ACTIONS_SCHEDULE_CARD} onPress={(action) => handleActionsPress(action)} />
 
                             ) : (
                                 <Pressable className={'flex-row justify-end absolute right-4 top-0 z-50 gap-4 p-2 rounded-full'}
@@ -112,17 +112,20 @@ export const MySchedulesScreen = () => {
             />
             {
                 showConfirmModal && (
-                    <ConfirmModal
-                        onPressOne={() => { }}
-                        onPressTwo={() => setShowConfirmModal(false)}
-                        text='Está seguro que desea eliminar este horario?'
-                        titleOne='Continuar'
-                        variantOne='alert'
-                        titleTwo='Cancelar'
-                        effect='regular'
-                        visible
+                    <>
+                        <BlurComponent />
+                        <ConfirmModal
+                            onPressOne={() => { }}
+                            onPressTwo={() => setShowConfirmModal(false)}
+                            text='Está seguro que desea eliminar este horario?'
+                            titleOne='Continuar'
+                            variantOne='alert'
+                            titleTwo='Cancelar'
+                            effect='regular'
+                            visible
 
-                    />
+                        />
+                    </>
                 )
             }
         </View>

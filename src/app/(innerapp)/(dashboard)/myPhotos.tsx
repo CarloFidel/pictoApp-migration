@@ -1,10 +1,8 @@
-import { Text, View } from 'react-native'
+import MyPhotosScreen from '@/modules/dashboard/presentation/screens/MyPhotosScreen.screen'
 
 const myPhotos = () => {
     return (
-        <View>
-            <Text>myPhotos</Text>
-        </View>
+        <MyPhotosScreen />
     )
 }
 
