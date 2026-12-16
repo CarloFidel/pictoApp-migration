@@ -1,9 +1,11 @@
 import { IMAGES_ROUTES } from '@/constants/routes/images.statics.routes'
 import { PrimaryButtton } from '@/shared/components/ui'
+import { globalStyle } from '@/styles/global.style'
+import { GlassView } from 'expo-glass-effect'
 import { router } from 'expo-router'
 import { type AndroidSymbol, type SFSymbol } from 'expo-symbols'
-import { View } from 'react-native'
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated'
+import { Platform, StyleSheet, View } from 'react-native'
+import Animated, { FadeIn, FadeInDown, createAnimatedComponent } from 'react-native-reanimated'
 import { useHeigthTransition } from '../animation/HeigthTransition'
 import { useGoogleSignIn } from '../hooks/useGoogleSignIn'
 
@@ -56,13 +58,11 @@ export const PopUpOnboarding = ({
       onGoogleSignIn(token ?? "")
     }
   }
-
+  const AnimatedGlassView = createAnimatedComponent(GlassView)
   const animatedStyle = useHeigthTransition(customHeight!)
-  return (
-    <Animated.View entering={FadeInDown} className='w-full p-8 bg-linear-to-br from-white to-gray-400 rounded-2xl gap-8 shadow-lg'
-      style={{ height: customHeight, ...animatedStyle }}
 
-    >
+  const innerContent = (
+    <>
       <Animated.Text
         entering={FadeIn.delay(100).duration(500 * step)}
         className={`text-text text-3xl font-hanken-regular text-${justifyTitle}`}
@@ -134,6 +134,7 @@ export const PopUpOnboarding = ({
                 size="lg"
                 onPress={onPressOne}
                 icon={icon ? { ios: icon.ios as SFSymbol, android: icon.android as AndroidSymbol } : undefined}
+                backgroundColor='bg-white/40'
 
               />
               {
@@ -143,7 +144,8 @@ export const PopUpOnboarding = ({
                     variant={buttonVariant!}
                     size="lg"
                     onPress={onPressTwo}
-                  />
+                    backgroundColor='bg-white/40'
+                    />
 
                 )
               }
@@ -165,7 +167,6 @@ export const PopUpOnboarding = ({
               iconRight={true}
               iconGoogle={iconGoogle}
 
-
             />
             <PrimaryButtton
               text="Regístrate con Email"
@@ -179,13 +180,45 @@ export const PopUpOnboarding = ({
                   roles: isTherapistLocal ? 'therapist' : 'user'
                 }
               })}
-            />
+              backgroundColor='bg-white/40'
+              />
           </View>
 
         )
       }
-      
+
+    </>
+  )
+  if (Platform.OS === 'ios') {
+    return (
+      <AnimatedGlassView
+        entering={FadeInDown}
+        glassEffectStyle='clear'
+
+        style={[styles.glassView, globalStyle.shadow.large, { height: customHeight, ...animatedStyle }]}>
+        {innerContent}
+      </AnimatedGlassView>
+    )
+  }
+  return (
+    <Animated.View entering={FadeInDown} className='w-full p-8 rounded-2xl gap-8 shadow-lg'
+      style={[styles.glassView, { height: customHeight, ...animatedStyle }]}
+
+    >
+      {innerContent}
     </Animated.View>
   )
 }
 
+const styles = StyleSheet.create({
+  glassView: {
+    width: '100%',
+    padding: 20,
+    borderRadius: 16,
+    gap: 20,
+    shadowColor: '#000',
+   // backgroundColor: 'rgba(173, 210, 248, 0.73)',
+    overflow: 'hidden',
+    backgroundImage: 'linear-gradient(to bottom right, rgba(152, 203, 245, 0.77), rgba(245, 223, 248, 0.62))',
+  },
+})
