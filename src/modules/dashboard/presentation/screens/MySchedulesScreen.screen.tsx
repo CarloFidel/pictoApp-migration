@@ -86,7 +86,7 @@ export const MySchedulesScreen = () => {
                     >
                         {
                             activeScheduleId === item.id ? (
-                                <ActionButton renderItems={ACTIONS_SCHEDULE_CARD} onPress={(action) => handleActionsPress(action)} />
+                                <ActionButton renderItems={ACTIONS_SCHEDULE_CARD} onPress={(action) => handleActionsPress(action)} position='top' />
 
                             ) : (
                                 <Pressable className={'flex-row justify-end absolute right-4 top-0 z-50 gap-4 p-2 rounded-full'}

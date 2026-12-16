@@ -2,6 +2,7 @@ import { BlurComponent, CustomForm, CustomLoading, CustomPopUp } from '@/shared/
 import { BackButton } from '@/shared/components/ui';
 import { BlurTargetView } from 'expo-blur';
 import { router } from 'expo-router';
+import type { ComponentRef } from 'react';
 import { useRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,7 +12,7 @@ import { useRegister } from '../hooks/useRegister';
 export const RegisterScreen = () => {
 
   const { mutate, isError, isPending, showPopUp, setShowPopUp, errorMessage } = useRegister()
-  const blurTargetRef = useRef<View>(null)
+  const blurTargetRef = useRef<ComponentRef<typeof View>>(null)
 
   return (
     <View style={{ flex: 1 }}>

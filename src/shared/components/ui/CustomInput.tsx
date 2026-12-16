@@ -1,10 +1,11 @@
-import { Ref } from "react"
-import { TextInput, TextInputProps, useWindowDimensions } from "react-native"
+import type { Ref } from "react"
+import type { TextInputInstance, TextInputProps } from "react-native"
+import { TextInput, useWindowDimensions } from "react-native"
 
 interface Props extends TextInputProps {
   placeholder: string
   error?: boolean
-  ref?: Ref<TextInput>
+  ref?: Ref<TextInputInstance>
   colorText?: string
   positionText?: 'left' | 'center' | 'right'
 }
@@ -22,7 +23,7 @@ export const CustomInput = ({
   const { height, width } = useWindowDimensions()
 
   const baseClassName = [
-    'bg-gray-04 rounded-lg py-2 placeholder:text-gray-400',
+    'bg-transparent border border-gray-300 rounded-2xl py-2 placeholder:text-gray-400',
     error && 'border border-alert',
     positionText === 'center' ? 'text-center' : positionText === 'left' ? 'text-left' : 'text-right',
     className,

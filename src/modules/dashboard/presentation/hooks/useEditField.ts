@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { TextInput } from "react-native";
+import type { TextInputInstance } from "react-native";
 
 interface FieldProps {
     item: 'name' | 'lastName' | 'email'
@@ -8,8 +8,8 @@ interface FieldProps {
 export const useEditField = () => {
     const [isEditingName, setIsEditingName] = useState(false);
     const [isEditingLastName, setIsEditingLastName] = useState(false);
-    const nameInputRef = useRef<TextInput>(null);
-    const lastNameInputRef = useRef<TextInput>(null);
+    const nameInputRef = useRef<TextInputInstance>(null);
+    const lastNameInputRef = useRef<TextInputInstance>(null);
 
     useEffect(() => {
         if (!isEditingName) {

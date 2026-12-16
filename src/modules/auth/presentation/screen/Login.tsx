@@ -2,6 +2,7 @@ import { BlurComponent, CustomForm, CustomLoading, CustomPopUp } from '@/shared/
 import { BackButton } from '@/shared/components/ui'
 import { BlurTargetView } from 'expo-blur'
 import { router, useLocalSearchParams } from 'expo-router'
+import type { ComponentRef } from 'react'
 import { useRef } from 'react'
 import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -10,14 +11,14 @@ import { useLogin } from '../hooks/useLogin'
 export const LoginScreen = () => {
 
   const { mutate, isError, isPending, showPopUp, setShowPopUp, errorMessage } = useLogin()
-  const blurTargetRef = useRef<View>(null)
+  const blurTargetRef = useRef<ComponentRef<typeof View>>(null)
 
   const { from } = useLocalSearchParams()
 
 
   return (
     <View style={{ flex: 1 }}>
-      <BlurTargetView style={{ flex: 1 }}>
+      <BlurTargetView ref={blurTargetRef} style={{ flex: 1 }}>
         <SafeAreaView className="flex-1" style={{ backgroundColor: 'white' }} edges={['top']}>
           <StatusBar barStyle="dark-content" />
           <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="">

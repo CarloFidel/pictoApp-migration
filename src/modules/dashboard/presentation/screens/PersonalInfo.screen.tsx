@@ -1,11 +1,11 @@
 import { useAuthStore } from "@/modules/auth/store/authStore"
-import { BlurComponent, ConfirmModal, CustomLoading, CustomPopUp } from "@/shared/components/common"
+import { BlurComponent, ConfirmModal, CustomColorBg, CustomLoading, CustomPopUp } from "@/shared/components/common"
 import { BackButton } from "@/shared/components/ui"
 import { BlurTargetView } from "expo-blur"
 import { router, useLocalSearchParams } from "expo-router"
 import type { ComponentRef } from "react"
 import { useRef, useState } from "react"
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, Text, View } from "react-native"
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, Text, useWindowDimensions, View } from "react-native"
 import Animated, { FadeInDown, FadeOut } from "react-native-reanimated"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { PersonalInfoForm } from "../components"
@@ -19,6 +19,7 @@ export const PersonalInfo = () => {
     const [showPasswordChangePopup, setShowPasswordChangePopup] = useState(false)
 
     const blurTargetRef = useRef<ComponentRef<typeof View>>(null)
+    const {height} = useWindowDimensions()
 
     const handleDeleteAccountPopup = () => {
         setShowRemoveAccountPopup((prev) => !prev)
@@ -39,17 +40,19 @@ export const PersonalInfo = () => {
 
     return (
         <View style={{ flex: 1 }}>
+
+            <CustomColorBg />
             <BlurTargetView ref={blurTargetRef} style={{ flex: 1 }}>
-                <SafeAreaView className="flex-1" style={{ backgroundColor: 'white' }}>
+                <SafeAreaView className="flex-1" style={{ backgroundColor: 'transparent'}}>
                     <StatusBar barStyle="dark-content" />
-                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="">
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="bg-transparent">
                         <ScrollView
-                            className=" bg-white"
+                            className=" bg-transparent"
                             contentContainerStyle={{ flexGrow: 1 }}
                             keyboardShouldPersistTaps="handled"
                             showsVerticalScrollIndicator={false}>
                             <BackButton onPress={() => router.back()} top={10} left={10} />
-                            <PersonalInfoForm avatarUrl={avatarUrl ?? avatar ?? ''} setShowPopUpEditProfile={setShowPopUpEditProfile} setShowPasswordChangePopup={handlePasswordChangePopup} onEditProfile={mutate} />
+                           <PersonalInfoForm avatarUrl={avatarUrl ?? avatar ?? ''} setShowPopUpEditProfile={setShowPopUpEditProfile} setShowPasswordChangePopup={handlePasswordChangePopup} onEditProfile={mutate} />
                             <Animated.View entering={FadeInDown.duration(800)} exiting={FadeOut.duration(300)} className='gap-5'>
                                 <Pressable onPress={() => { handleDeleteAccountPopup() }}>
                                     <Text className="text-lg font-hanken-light text-center w-full px-6 text-alert mb-10">Eliminar cuenta</Text>
@@ -109,7 +112,7 @@ export const PersonalInfo = () => {
                 text='¿Seguro desea eliminar su cuenta?'
                 onPressOne={handleDeleteAccount}
                 onPressTwo={handleDeleteAccountPopup}
-                effect="clear"
+                effect="regular"
             />
 
             {

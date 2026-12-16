@@ -14,11 +14,12 @@ interface Items {
 
 interface Props {
     renderItems: Items[]
+    position: 'top' | 'bottom'
 
     onPress: (term: string) => void
 }
 
-export const ActionButton =({ renderItems, onPress }: Props) => {
+export const ActionButton =({ renderItems, position, onPress  }: Props) => {
 
     const handlePress = (action: string) => {
         onPress(action)
@@ -26,7 +27,7 @@ export const ActionButton =({ renderItems, onPress }: Props) => {
 
     return (
         <Animated.View
-            className={'flex-row justify-end absolute right-4 top-3 z-50 gap-4 p-1 rounded-full border border-gray-200'}
+            className={`flex-row justify-end absolute right-4 ${position === 'top' ? 'top-2' : 'bottom-2'}  z-50 gap-4 p-1 rounded-full border border-gray-200`}
             entering={FadeInRight.duration(200)}
             exiting={FadeOutRight.duration(200)}
         >

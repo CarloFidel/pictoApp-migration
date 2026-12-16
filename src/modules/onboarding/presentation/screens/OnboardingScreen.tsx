@@ -5,6 +5,7 @@ import { useSwitchLanguages } from '@/shared/hook/useSwitchLanguages';
 import { globalStyle } from '@/styles/global.style';
 import { BlurTargetView } from 'expo-blur';
 import { Link } from 'expo-router';
+import type { ComponentRef } from 'react';
 import { useRef } from 'react';
 import { Image, StatusBar, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeOutDown } from 'react-native-reanimated';
@@ -46,7 +47,7 @@ const OnBoardingScreen = () => {
   } = useOnboarding();
 
   const { mutate, isError, isPending, showPopUp, setShowPopUp, errorMessage } = useLoginGoogle()
-  const blurTargetRef = useRef<View>(null)
+  const blurTargetRef = useRef<ComponentRef<typeof View>>(null)
 
   let roles: string[]
 

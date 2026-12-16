@@ -50,8 +50,8 @@ export const PersonalInfoForm = ({
 
     return (
         <View
-            style={{ height: height * 0.85, justifyContent: 'space-between', paddingTop: 70 }}
-            className="justify-start items-center w-full py-10"
+            style={{ justifyContent: 'space-between', paddingTop: 70, backgroundColor: 'transparent' }}
+            className="justify-start items-center w-full py-10 bg-transparent"
 
         >
             <View

@@ -76,11 +76,11 @@ export default function MyPhotosScreen() {
                             
                         }}
 
-                        entering={FadeInUp.duration(200).delay(index * 100)}
+                        entering={FadeInUp.duration(400).delay(index * 150)}
                     >
                         {
                             activeScheduleId === item.id ? (
-                                <ActionButton renderItems={ACTIONS_PHOTO_CARD} onPress={(action) => handleActionsPress(action)} />
+                                <ActionButton renderItems={ACTIONS_PHOTO_CARD} onPress={(action) => handleActionsPress(action)} position={'bottom'} />
 
                             ) : (
                                 <Pressable className={'flex-row justify-end absolute right-2 bottom-0 z-50 gap-4 p-2 rounded-full'}
