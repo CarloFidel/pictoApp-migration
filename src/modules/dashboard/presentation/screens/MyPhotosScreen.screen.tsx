@@ -67,7 +67,7 @@ export default function MyPhotosScreen() {
                         glassEffectStyle={'regular'}
                         isInteractive
                         style={{
-                            borderRadius: 20,
+                            borderRadius: 10,
                             paddingHorizontal: 10,
                             paddingVertical: 10,
                             borderColor: globalStyle.color.gray[55],
@@ -95,7 +95,7 @@ export default function MyPhotosScreen() {
                         <Image
                             source={{ uri: item.url }}
                             accessibilityLabel={item.word}
-                            className="aspect-square w-40 rounded-2xl shadow-black/35"
+                            className="aspect-square w-40 rounded-l-lg shadow-black/35"
                         />
                         <Text className='pt-2 pl-2 '>{item.word}</Text>
                     </AnimatedGlassView>
@@ -103,7 +103,7 @@ export default function MyPhotosScreen() {
                 style={{ paddingBottom: 12, backgroundColor: 'tranparent' }}
                 contentContainerClassName='justify-start items-center px-2'
 
-                contentContainerStyle={{ marginTop: height * 0.2, paddingBottom: height * 0.1, backdropFilter: 'blur'}}
+                contentContainerStyle={{ marginTop: height * 0.22, paddingBottom: height * 0.1, backdropFilter: 'blur'}}
                 showsVerticalScrollIndicator={false}
 
 

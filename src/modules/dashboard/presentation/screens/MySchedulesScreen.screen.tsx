@@ -104,7 +104,7 @@ export const MySchedulesScreen = () => {
                 )}
                 style={{ paddingBottom: 12, backgroundColor: 'tranparent' }}
                 contentContainerClassName='justify-start item-center px-2'
-                contentContainerStyle={{ marginTop: height * 0.2, paddingBottom: height * 0.1, backdropFilter: 'blur' }}
+                contentContainerStyle={{ marginTop: height * 0.22, paddingBottom: height * 0.1, backdropFilter: 'blur' }}
                 showsVerticalScrollIndicator={false}
 
 
