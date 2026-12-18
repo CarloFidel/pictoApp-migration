@@ -1,11 +1,9 @@
-import { Text, View } from 'react-native'
+import MyArticlesScreenScreen from '@/modules/dashboard/presentation/screens/MyArticlesScreen.screen'
 
 const myArticles = () => {
-  return (
-    <View>
-      <Text>myArticles</Text>
-    </View>
-  )
+    return (
+        <MyArticlesScreenScreen />
+    )
 }
 
 export default myArticles

@@ -55,7 +55,7 @@ export const ActionButton =({ renderItems, position, onPress  }: Props) => {
                         className={'p-2'}
                     >
                         <Pressable onPress={() => handlePress(item.action)}>
-                            <SymbolView name={{ ios: item.icon.ios, android: item.icon.android }} tintColor={index === 2 ? globalStyle.color.alert : globalStyle.color.text} weight={'ultraLight'} size={18} className='p-4' />
+                            <SymbolView name={{ ios: item.icon.ios, android: item.icon.android }} tintColor={index === renderItems.length - 1 ? globalStyle.color.alert : globalStyle.color.text} weight={'ultraLight'} size={18} className='p-4' />
                         </Pressable>
 
                     </Animated.View>

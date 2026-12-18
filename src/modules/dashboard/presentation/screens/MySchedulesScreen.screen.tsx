@@ -25,7 +25,7 @@ export const MySchedulesScreen = () => {
     const AnimatedGlassView = Animated.createAnimatedComponent(GlassView)
 
     const MY_SCHEDULES = mapMySchedules(MY_SCHEDULES_MOCK_RESPONSE)
-    const { height } = useWindowDimensions()
+    const { height, width } = useWindowDimensions()
 
     const ACTIONS_SCHEDULE_CARD: ComponentProps<typeof ActionButton>['renderItems'] = [
         {
@@ -80,6 +80,8 @@ export const MySchedulesScreen = () => {
                             paddingHorizontal: 10,
                             paddingVertical: 5,
                             borderColor: globalStyle.color.gray[55],
+                            width: width * 0.94
+
                         }}
 
                         entering={FadeInUp.duration(200).delay(index * 100)}
