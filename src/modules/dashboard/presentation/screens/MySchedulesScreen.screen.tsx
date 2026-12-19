@@ -1,12 +1,13 @@
 import { MY_SCHEDULES_MOCK_RESPONSE } from '@/constants/mock/mySchedules/mySchedules.mock'
 import { BlurComponent, ConfirmModal } from '@/shared/components/common'
 import { BackButton } from '@/shared/components/ui'
+import { selectedScheduleGlobal } from '@/shared/global/selectedSchedule.global'
+import { Schedule } from '@/shared/interfaces/schedule.interface'
 import { CustomColorBgVariant } from '@/styles/components/CustomColorBgVariant'
 import { globalStyle } from '@/styles/global.style'
 import { GlassView } from 'expo-glass-effect'
 import { router } from 'expo-router'
-import { SymbolView } from 'expo-symbols'
-import type { ComponentProps } from 'react'
+import { AndroidSymbol, SFSymbol, SymbolView } from 'expo-symbols'
 import { useState } from 'react'
 import { FlatList, Pressable, StatusBar, Text, useWindowDimensions, View } from 'react-native'
 import Animated, { FadeIn, FadeInUp, FadeOut } from 'react-native-reanimated'
@@ -15,19 +16,25 @@ import { ActionButton } from '../components/ActionButton'
 import { MyScheduleItems } from '../components/MyScheduleItems'
 
 
+const AnimatedGlassView = Animated.createAnimatedComponent(GlassView)
 
+interface ActionButton {
+    action: string
+    icon: {
+        ios: SFSymbol,
+        android: AndroidSymbol
+    }
+}
 
 
 export const MySchedulesScreen = () => {
     const [activeScheduleId, setActiveScheduleId] = useState<string | null>(null)
     const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false)
 
-    const AnimatedGlassView = Animated.createAnimatedComponent(GlassView)
-
     const MY_SCHEDULES = mapMySchedules(MY_SCHEDULES_MOCK_RESPONSE)
     const { height, width } = useWindowDimensions()
 
-    const ACTIONS_SCHEDULE_CARD: ComponentProps<typeof ActionButton>['renderItems'] = [
+    const ACTIONS_SCHEDULE_CARD: ActionButton[] = [
         {
             action: 'play',
             icon: { ios: 'play.fill', android: 'play_circle_filled' }
@@ -42,8 +49,12 @@ export const MySchedulesScreen = () => {
         },
     ]
 
-    const handleActionsPress = (action: string) => {
+    const handleActionsPress = (action: string, item: Schedule) => {
         if (action === 'remove') setShowConfirmModal(true)
+        if (action === 'play') {
+            selectedScheduleGlobal.getState().setSelectedSchedule(item)
+            router.push('/(innerapp)/(schedule)')
+        }
     }
 
 
@@ -72,7 +83,7 @@ export const MySchedulesScreen = () => {
                 onScroll={() => setActiveScheduleId(null)}
                 renderItem={({ item, index }) => (
                     <AnimatedGlassView
-                        className='flex-col px-4 shadow-2xl shadow-gray-800'
+                        className='flex-col shadow-2xl shadow-gray-800'
                         glassEffectStyle={'regular'}
                         isInteractive
                         style={{
@@ -88,7 +99,7 @@ export const MySchedulesScreen = () => {
                     >
                         {
                             activeScheduleId === item.id ? (
-                                <ActionButton renderItems={ACTIONS_SCHEDULE_CARD} onPress={(action) => handleActionsPress(action)} position='top' />
+                                <ActionButton renderItems={ACTIONS_SCHEDULE_CARD} onPress={(action) => handleActionsPress(action, item)} position='top' />
 
                             ) : (
                                 <Pressable className={'flex-row justify-end absolute right-4 top-0 z-50 gap-4 p-2 rounded-full'}
@@ -105,7 +116,7 @@ export const MySchedulesScreen = () => {
                     </AnimatedGlassView>
                 )}
                 style={{ paddingBottom: 12, backgroundColor: 'tranparent' }}
-                contentContainerClassName='justify-start item-center px-2'
+                contentContainerClassName='justify-start items-center px-2 w-full'
                 contentContainerStyle={{ marginTop: height * 0.22, paddingBottom: height * 0.1, backdropFilter: 'blur' }}
                 showsVerticalScrollIndicator={false}
 

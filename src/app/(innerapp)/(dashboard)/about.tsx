@@ -1,11 +1,7 @@
-import { Text, View } from 'react-native'
+import AboutAppScreen from '@/modules/dashboard/presentation/screens/AboutAppScreen.screen'
 
 const about = () => {
-    return (
-        <View>
-            <Text>about</Text>
-        </View>
-    )
+    return <AboutAppScreen />
 }
 
 export default about

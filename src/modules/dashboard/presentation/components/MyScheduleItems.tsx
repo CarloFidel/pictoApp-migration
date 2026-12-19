@@ -13,6 +13,7 @@ export const MyScheduleItems = ({ schedulesItem }: Props) => {
             <FlatList
                 horizontal
                 data={schedulesItem}
+                keyExtractor={(item) => item.id}
                 ItemSeparatorComponent={() => (<View className='w-4'></View>)}
                 showsHorizontalScrollIndicator={false}
                 renderItem={({ item }) => {
@@ -20,7 +21,7 @@ export const MyScheduleItems = ({ schedulesItem }: Props) => {
                         <Image
                             source={{ uri: item.visualItem.url }}
                             accessibilityLabel={item.visualItem.word}
-                            className="aspect-square w-20 rounded-2xl shadow-black/35 shadow-md"
+                            className="aspect-square w-20 rounded-2xl shadow-black/35 shadow-md will-change-variable"
                         />
                     )
                 }}

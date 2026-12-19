@@ -1,11 +1,7 @@
-import { Text, View } from 'react-native'
+import FaqsScreen from '@/modules/dashboard/presentation/screens/FaqsScreen.screen'
 
 const faqs = () => {
-  return (
-    <View>
-      <Text>faqs</Text>
-    </View>
-  )
+    return <FaqsScreen />
 }
 
 export default faqs

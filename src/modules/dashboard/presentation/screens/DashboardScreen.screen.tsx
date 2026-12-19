@@ -1,5 +1,6 @@
 import { useAuthStore } from '@/modules/auth/store/authStore'
 import { CustomColorBg } from '@/shared/components/common'
+import { CustomColorBgVariant } from '@/styles/components/CustomColorBgVariant'
 import { globalStyle } from '@/styles/global.style'
 import { router, useLocalSearchParams } from 'expo-router'
 import { StatusBar, Text, View } from 'react-native'
@@ -41,6 +42,7 @@ export const DashboardScreen = () => {
                 entering={FadeInDown.duration(600).delay(1000)}
                 style={[globalStyle.shadow.dashboard, { borderTopLeftRadius: 34, borderTopRightRadius: 34 }]}
             >
+                <CustomColorBgVariant/>
                 {
                     istherapist && (
                         <CustomColorBg />
