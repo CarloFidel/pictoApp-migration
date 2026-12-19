@@ -1,9 +1,6 @@
-import { Text, View } from "react-native";
-
-export default function ScheduleScreen() {
+import { ScheduleScreen } from "@/modules/schedules/presentation/screen/ScheduleScreen.screen";
+export default function schedules() {
     return (
-        <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-            <Text>Schedule Layout</Text>
-        </View>
+        <ScheduleScreen />
     );
 }

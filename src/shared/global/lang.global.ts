@@ -6,7 +6,7 @@ interface LangGlobal {
   setLang: (lang: IncludesLangType) => void;
 }
 
-export const languageGlobal = create<LangGlobal>((set) => ({
+export const useLanguageGlobal = create<LangGlobal>((set) => ({
   lang: "en",
   setLang: (lang) => set({ lang }),
 }));

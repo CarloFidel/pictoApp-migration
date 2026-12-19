@@ -1,4 +1,3 @@
-import { languageGlobal } from '@/shared/global/lang.global';
 import { useFonts } from 'expo-font';
 import * as Localization from 'expo-localization';
 import { Slot } from 'expo-router';
@@ -7,6 +6,7 @@ import { useEffect } from 'react';
 
 import { INCLUDES_LANG } from '@/config/lang/includeLang';
 import GlobalProvider from '@/config/providers/GlobalProvider';
+import { useLanguageGlobal } from '@/shared/global/lang.global';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { View } from 'react-native';
 import '../global.css';
@@ -21,7 +21,7 @@ export default function RootLayout() {
     'HankenGrotesk-Bold': require('@/assets/fonts/HankenGrotesk-Bold.ttf'),
   });
 
-  const { setLang } = languageGlobal()
+  const { setLang } = useLanguageGlobal()
   let principalLang: string
 
   const locales = Localization.useLocales()

@@ -7,7 +7,7 @@ interface ScreenGlobal {
   setScreenState: (screen: GlobalScreenType) => void;
 }
 
-export const screenGlobal = create<ScreenGlobal>((set) => ({
+export const useScreenGlobal = create<ScreenGlobal>((set) => ({
   screen: null,
   setScreenState: (screen) => set({ screen }),
 }));

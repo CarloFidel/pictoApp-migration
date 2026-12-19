@@ -7,7 +7,7 @@ interface ModeGlobal {
     setModeState: (mode: GlobalModeType) => void;
 }
 
-export const modeGlobal = create<ModeGlobal>((set) => ({
+export const useModeGlobal = create<ModeGlobal>((set) => ({
     mode: "startMode",
     setModeState: (mode) => set({ mode }),
 }));

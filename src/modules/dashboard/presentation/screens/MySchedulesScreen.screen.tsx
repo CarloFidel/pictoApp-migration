@@ -1,7 +1,7 @@
 import { MY_SCHEDULES_MOCK_RESPONSE } from '@/constants/mock/mySchedules/mySchedules.mock'
 import { BlurComponent, ConfirmModal } from '@/shared/components/common'
 import { BackButton } from '@/shared/components/ui'
-import { selectedScheduleGlobal } from '@/shared/global/selectedSchedule.global'
+import { useSelectedScheduleGlobal } from '@/shared/global/selectedSchedule.global'
 import { Schedule } from '@/shared/interfaces/schedule.interface'
 import { CustomColorBgVariant } from '@/styles/components/CustomColorBgVariant'
 import { globalStyle } from '@/styles/global.style'
@@ -52,8 +52,8 @@ export const MySchedulesScreen = () => {
     const handleActionsPress = (action: string, item: Schedule) => {
         if (action === 'remove') setShowConfirmModal(true)
         if (action === 'play') {
-            selectedScheduleGlobal.getState().setSelectedSchedule(item)
-            router.push('/(innerapp)/(schedule)')
+            useSelectedScheduleGlobal.getState().setSelectedSchedule(item)
+            router.replace('/(innerapp)/(schedule)')
         }
     }
 

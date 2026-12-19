@@ -8,7 +8,7 @@ export interface SelectedScheduleType {
 
 }
 
-export const selectedScheduleGlobal = create<SelectedScheduleType>((set) => ({
+export const useSelectedScheduleGlobal = create<SelectedScheduleType>((set) => ({
     schedule: null,
     setSelectedSchedule: (schedule) => set({ schedule }),
     clearSelectedSchedule: () => set({})
