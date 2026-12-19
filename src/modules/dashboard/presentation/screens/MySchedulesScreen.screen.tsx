@@ -76,7 +76,7 @@ export const MySchedulesScreen = () => {
                         glassEffectStyle={'regular'}
                         isInteractive
                         style={{
-                            borderRadius: 30,
+                            borderRadius: 20,
                             paddingHorizontal: 10,
                             paddingVertical: 5,
                             borderColor: globalStyle.color.gray[55],
@@ -100,7 +100,7 @@ export const MySchedulesScreen = () => {
                             )
                         }
 
-                        <Text className='px-4 py-2'>{item.title}</Text>
+                        <Text className='text-lg font-hanken-medium text-text pt-1'>{item.title}</Text>
                         <MyScheduleItems schedulesItem={item.scheduleItems} />
                     </AnimatedGlassView>
                 )}
