@@ -36,7 +36,8 @@
   --color-gray-55: #737373;
 
   
-
+/* Layout */
+--bg-primary-gradient: bg-primary-gradient
 }
 
 :root {
@@ -59,6 +60,9 @@
   --color-gray-16: #cecece;
   --color-gray-55: #737373;
 
-  
-
 }
+
+.bg-primary-gradient {
+  @apply bg-linear-to-b from-primary-400 to-primary-700
+}
+

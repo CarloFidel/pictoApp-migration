@@ -1,6 +1,6 @@
 import { dashboardConetent, onboardingContent } from "@/config/lang/interface/includesLang.interface";
 import { LANGUAGES_STATIC } from "@/constants/lang/static.lang";
-import { languageGlobal } from "../global/lang.global";
+import { useLanguageGlobal } from "../global/lang.global";
 
 interface UseSwitchLanguages {
     ONBOARDING_LANG: onboardingContent;
@@ -8,7 +8,7 @@ interface UseSwitchLanguages {
 }
 
 export const useSwitchLanguages = (): UseSwitchLanguages => {
-    const {lang} = languageGlobal()
+    const {lang} = useLanguageGlobal()
     const ONBOARDING_LANG: onboardingContent = LANGUAGES_STATIC[lang].oboarding
     const DASHBOARD_LANG: dashboardConetent = LANGUAGES_STATIC[lang].dashboard
     return {

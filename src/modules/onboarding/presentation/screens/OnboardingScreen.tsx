@@ -68,7 +68,7 @@ const OnBoardingScreen = () => {
 
         <SafeAreaView edges={['top']} className="h-full" style={{ backgroundColor: globalStyle.color.primary[400] }}>
           <StatusBar barStyle="light-content" />
-          <View className="h-full items-center justify-center bg-linear-to-b from-primary-400 to-primary-700 px-4"
+          <View className="h-full items-center justify-center bg-primary-gradient px-4"
           >
             {
               showBackbutton && (

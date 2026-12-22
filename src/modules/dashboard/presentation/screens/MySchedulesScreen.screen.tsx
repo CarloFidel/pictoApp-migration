@@ -52,6 +52,7 @@ export const MySchedulesScreen = () => {
     const handleActionsPress = (action: string, item: Schedule) => {
         if (action === 'remove') setShowConfirmModal(true)
         if (action === 'play') {
+            useSelectedScheduleGlobal.getState().clearSelectedSchedule()
             useSelectedScheduleGlobal.getState().setSelectedSchedule(item)
             router.replace('/(innerapp)/(schedule)')
         }
