@@ -17,6 +17,7 @@ interface Props {
 export const ToolsTab = ({ top }: Props) => {
 
     const { width, height } = useWindowDimensions()
+    
     const WIDTH_TOOL_BAR = width * 0.5
     const WIDTH_TOOL_BAR_ONE_ICON = width * 0.17
 

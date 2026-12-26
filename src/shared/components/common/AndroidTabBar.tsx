@@ -1,5 +1,5 @@
 import { useTabBarAnimation } from "@/shared/animation/tabBar/useTabBar";
-import { modeGlobal } from "@/shared/global/modes.global";
+import { useModeGlobal } from "@/shared/global/modes.global";
 import { globalStyle } from "@/styles/global.style";
 import { TabList, Tabs, TabSlot, TabTrigger } from "expo-router/ui";
 import { SymbolView } from "expo-symbols";
@@ -16,7 +16,7 @@ export const AndroidTabBar = () => {
     const [selectedItem, setSelectedItem] = useState<ItemSelected>("profile");
 
     const { width, height } = useWindowDimensions();
-    const { mode } = modeGlobal();
+    const { mode } = useModeGlobal();
 
     const { movementStyle } = useTabBarAnimation({
         itemSelected: selectedItem

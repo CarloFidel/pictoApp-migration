@@ -53,6 +53,9 @@ export default function RootLayout() {
 
 
   useEffect(() => {
+    // TEMPORAL: diagnóstico de carga de fuentes en Android. Quitar después.
+    if (error) console.warn('[fuentes]', error.message, error.cause)
+
     if (loaded || error) {
       SplashScreen.hideAsync();
     }

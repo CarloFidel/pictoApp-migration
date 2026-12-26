@@ -2,8 +2,8 @@ import { useSelectedScheduleGlobal } from '@/shared/global/selectedSchedule.glob
 import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from 'expo-glass-effect'
 import { FlatList, Platform, useWindowDimensions, View } from 'react-native'
 import Animated, { FadeInUp } from 'react-native-reanimated'
-import PictoCard from '../../components/apple/PictoCard'
-import { ToolsTab } from '../../components/apple/ToolsTab'
+import PictoCard from '../components/ios/PictoCard'
+import { ToolsTab } from '../components/ios/ToolsTab'
 
 const AnimatedGlassView = Animated.createAnimatedComponent(GlassView)
 
