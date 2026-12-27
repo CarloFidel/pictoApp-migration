@@ -1,6 +1,6 @@
 import { useSelectedScheduleGlobal } from '@/shared/global/selectedSchedule.global'
-import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from 'expo-glass-effect'
-import { FlatList, Platform, useWindowDimensions, View } from 'react-native'
+import { GlassView } from 'expo-glass-effect'
+import { FlatList, useWindowDimensions, View } from 'react-native'
 import Animated, { FadeInUp } from 'react-native-reanimated'
 import PictoCard from '../components/ios/PictoCard'
 import { ToolsTab } from '../components/ToolsTab'
@@ -11,7 +11,6 @@ export const ScheduleScreen = () => {
 
     const schedule = useSelectedScheduleGlobal((state) => state.schedule)
     const { height, width } = useWindowDimensions()
-    const glassEffectAvailable = Platform.OS === 'ios' && isLiquidGlassAvailable() && isGlassEffectAPIAvailable()
 
     return (
         <View className='flex-1 bg-primary-gradient items-center'>

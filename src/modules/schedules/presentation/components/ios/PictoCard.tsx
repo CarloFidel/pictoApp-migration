@@ -19,6 +19,7 @@ interface Props {
 export default function PictoCard({ index = 1, url, word }: Props) {
 
     const { width, height } = useWindowDimensions()
+    const mode = useModeGlobal((state) => state.mode)
 
 
     const image = (
@@ -37,7 +38,7 @@ export default function PictoCard({ index = 1, url, word }: Props) {
 
         >
             {
-                useModeGlobal.getState().mode === 'editMode' && (
+                mode === 'editMode' && (
                     <Animated.View
                         entering={FadeInLeft.springify().duration(1200)}
                         exiting={FadeInLeft.springify().duration(400)}
@@ -94,7 +95,7 @@ export default function PictoCard({ index = 1, url, word }: Props) {
             </AnimatedGlassView>
 
             {
-                useModeGlobal.getState().mode === 'editMode' && (
+                mode === 'editMode' && (
                     <Animated.View
                         entering={FadeInLeft.springify().duration(1200)}
                         exiting={FadeInLeft.springify().duration(400)}
