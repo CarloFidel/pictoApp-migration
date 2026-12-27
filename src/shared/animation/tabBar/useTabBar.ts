@@ -14,15 +14,15 @@ interface Props {
 
 export const useTabBarAnimation = ({ itemSelected }: Props ) => {
   const { width } = useWindowDimensions();
-  const leftValue = useSharedValue(width * 0.14);
+  const leftValue = useSharedValue(width * 0.205);
 
   useEffect(() => {
     if (itemSelected === "schedule") {
-      leftValue.value = withSpring(width * 0.422, { duration: 400 });
+      leftValue.value = withSpring(width * 0.425, { duration: 400 });
     } else if (itemSelected === "profile") {
-      leftValue.value = withSpring(width * 0.685, { duration: 400 });
+      leftValue.value = withSpring(width * 0.645, { duration: 400 });
     } else {
-      leftValue.value = withSpring(width * 0.142, { duration: 400 });
+      leftValue.value = withSpring(width * 0.205, { duration: 400 });
     }
   }, [itemSelected, width, leftValue]);
 

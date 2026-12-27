@@ -63,15 +63,7 @@
           "imageWidth": 76
         }
       ],
-/*       [
-        "expo-build-properties",
-        {
-          "ios": {
-            "enableSceneSupport": true
-          }
-        }
-      ],
- */      [
+      [
         "@react-native-google-signin/google-signin",
         {
           "iosUrlScheme": "com.googleusercontent.apps.236235453668-o9u0q0ve7oobv34pvaprefpq8pouc155"
@@ -84,7 +76,8 @@
         {
           "android": {
             "fonts": [
-              "./node_modules/@expo-google-fonts/material-symbols/400Regular/MaterialSymbols_400Regular.ttf"
+              "./node_modules/@expo-google-fonts/material-symbols/400Regular/MaterialSymbols_400Regular.ttf",
+              "./node_modules/@expo-google-fonts/material-symbols/300Light/MaterialSymbols_300Light.ttf"
             ]
           }
         }

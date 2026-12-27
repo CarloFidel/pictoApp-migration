@@ -5,18 +5,16 @@ import { useSelectedScheduleGlobal } from '@/shared/global/selectedSchedule.glob
 import { Schedule } from '@/shared/interfaces/schedule.interface'
 import { CustomColorBgVariant } from '@/styles/components/CustomColorBgVariant'
 import { globalStyle } from '@/styles/global.style'
-import { GlassView } from 'expo-glass-effect'
 import { router } from 'expo-router'
 import { AndroidSymbol, SFSymbol, SymbolView } from 'expo-symbols'
 import { useState } from 'react'
 import { FlatList, Pressable, StatusBar, Text, useWindowDimensions, View } from 'react-native'
-import Animated, { FadeIn, FadeInUp, FadeOut } from 'react-native-reanimated'
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
 import { mapMySchedules } from '../../mappers/mySchedule.mapper'
 import { ActionButton } from '../components/ActionButton'
 import { MyScheduleItems } from '../components/MyScheduleItems'
+import { ScheduleCard } from '../components/ScheduleCard'
 
-
-const AnimatedGlassView = Animated.createAnimatedComponent(GlassView)
 
 interface ActionButton {
     action: string
@@ -83,21 +81,7 @@ export const MySchedulesScreen = () => {
                 ItemSeparatorComponent={() => (<View className='h-10'></View>)}
                 onScroll={() => setActiveScheduleId(null)}
                 renderItem={({ item, index }) => (
-                    <AnimatedGlassView
-                        className='flex-col shadow-2xl shadow-gray-800'
-                        glassEffectStyle={'regular'}
-                        isInteractive
-                        style={{
-                            borderRadius: 20,
-                            paddingHorizontal: 10,
-                            paddingVertical: 5,
-                            borderColor: globalStyle.color.gray[55],
-                            width: width * 0.94
-
-                        }}
-
-                        entering={FadeInUp.duration(200).delay(index * 100)}
-                    >
+                    <ScheduleCard index={index}>
                         {
                             activeScheduleId === item.id ? (
                                 <ActionButton renderItems={ACTIONS_SCHEDULE_CARD} onPress={(action) => handleActionsPress(action, item)} position='top' />
@@ -106,7 +90,9 @@ export const MySchedulesScreen = () => {
                                 <Pressable className={'flex-row justify-end absolute right-4 top-0 z-50 gap-4 p-2 rounded-full'}
                                     onPress={() => setActiveScheduleId(item.id)}
                                 >
-                                    <SymbolView name={{ ios: 'point.3.connected.trianglepath.dotted', android: 'aspect_ratio' }} tintColor={globalStyle.color.text} weight={'light'} size={20} className='p-4' />
+                                    <View className='p-4'>
+                                        <SymbolView name={{ ios: 'point.3.connected.trianglepath.dotted', android: 'aspect_ratio' }} tintColor={globalStyle.color.text} weight={'light'} size={20} />
+                                    </View>
                                 </Pressable>
 
                             )
@@ -114,7 +100,7 @@ export const MySchedulesScreen = () => {
 
                         <Text className='text-lg font-hanken-medium text-text pt-1'>{item.title}</Text>
                         <MyScheduleItems schedulesItem={item.scheduleItems} />
-                    </AnimatedGlassView>
+                    </ScheduleCard>
                 )}
                 style={{ paddingBottom: 12, backgroundColor: 'tranparent' }}
                 contentContainerClassName='justify-start items-center px-2 w-full'

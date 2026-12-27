@@ -3,7 +3,7 @@ import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from 'ex
 import { FlatList, Platform, useWindowDimensions, View } from 'react-native'
 import Animated, { FadeInUp } from 'react-native-reanimated'
 import PictoCard from '../components/ios/PictoCard'
-import { ToolsTab } from '../components/ios/ToolsTab'
+import { ToolsTab } from '../components/ToolsTab'
 
 const AnimatedGlassView = Animated.createAnimatedComponent(GlassView)
 
